@@ -18,6 +18,9 @@
     "db:migrate": "npm exec -w @vms/backend -- prisma migrate deploy",
     "backend": "npm run start:dev -w @vms/backend",
     "frontend": "npm run dev -w @vms/frontend",
+    "docs": "npm run docs:api && npm run dev -w @vms/docs",
+    "docs:api": "node scripts/export-api-docs.mjs",
+    "docs:api:check": "node scripts/check-api-drift.mjs",
     "dev": "turbo run dev",
     "lint": "turbo run lint",
     "lint:check": "turbo run lint:check",
@@ -27,11 +30,72 @@
     "build-storybook": "turbo run build-storybook",
     "sonar": "bash scripts/sonar-scan.sh",
     "sonar:coverage": "npm run test:cov -w @vms/backend && bash scripts/sonar-scan.sh",
-    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,css}\" --ignore-path .gitignore"
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,css}\" --ignore-path .gitignore",
+    "semantic-release": "semantic-release",
+    "prepare": "husky"
+  },
+  "release": {
+    "branches": [
+      "main"
+    ],
+    "plugins": [
+      "@semantic-release/commit-analyzer",
+      "@semantic-release/release-notes-generator",
+      [
+        "@semantic-release/changelog",
+        {
+          "changelogFile": "CHANGELOG.md"
+        }
+      ],
+      [
+        "@semantic-release/npm",
+        {
+          "npmPublish": false
+        }
+      ],
+      [
+        "@semantic-release/exec",
+        {
+          "prepareCmd": "npm run docs:api"
+        }
+      ],
+      [
+        "@semantic-release/git",
+        {
+          "assets": [
+            "CHANGELOG.md",
+            "package.json",
+            "package-lock.json",
+            "apps/docs/public/openapi.json",
+            "apps/docs/public/vms.postman_collection.json"
+          ],
+          "message": "chore(release): ${nextRelease.version} [skip ci]\n\n${nextRelease.notes}"
+        }
+      ],
+      [
+        "@semantic-release/github",
+        {
+          "successComment": false,
+          "failComment": false
+        }
+      ]
+    ]
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx,mjs,json,md,css}": "prettier --write"
   },
   "devDependencies": {
+    "@commitlint/cli": "^19.6.1",
+    "@commitlint/config-conventional": "^19.6.0",
+    "@semantic-release/changelog": "^6.0.3",
+    "@semantic-release/exec": "^6.0.3",
+    "@semantic-release/git": "^10.0.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.2.11",
     "prettier": "^3.4.2",
+    "semantic-release": "^24.2.0",
     "turbo": "^2.8.14",
-    "typescript": "^5.7.3"
+    "typescript": "^5.7.3",
+    "zod-to-json-schema": "^3.25.2"
   }
 }
