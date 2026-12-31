@@ -1,0 +1,14 @@
+# Generated API reference artifacts — written by `npm run docs:api` with a fixed
+# serialization that the drift check (`npm run docs:api:check`) compares against.
+# Prettier must not reformat them or CI would flag false drift.
+apps/docs/public/openapi.json
+apps/docs/public/vms.postman_collection.json
+
+# Build outputs / deps (also covered by .gitignore)
+node_modules/
+.next/
+dist/
+coverage/
+storybook-static/
+CHANGELOG.md
+package-lock.json

@@ -38,6 +38,9 @@ jobs:
       - name: Install dependencies (workspace root)
         run: npm ci
 
+      - name: API docs in sync (openapi.json regenerated from contracts)
+        run: npm run docs:api:check
+
       - name: Lint
         run: npx turbo run lint:check
 

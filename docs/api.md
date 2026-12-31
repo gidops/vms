@@ -10,6 +10,12 @@ in AWS it is `https://api.<domain>`. There is no global path prefix or version
 segment. Request and response shapes come from `@vms/contracts` (zod schemas),
 which is the reference for field-level detail.
 
+> **Interactive reference.** An OpenAPI document is generated from the contracts
+> and the controllers' routes, and rendered with Scalar by the standalone
+> **`@vms/docs`** app (run `npm run docs` → <http://localhost:4100>). The spec is
+> committed at `apps/docs/public/openapi.json`; CI fails if it drifts from the
+> code. This page stays the hand-written, prose companion to that reference.
+
 ## Conventions
 
 | Concern        | Detail                                                                                                                                                                     |
@@ -300,3 +306,9 @@ access token. Auth, security and export events are never sent.
    `TransactionManager.run` + `EventPublisher.publish(tx, …)` so they are
    audited (see [architecture.md](./architecture.md)).
 4. Add a co-located `*.spec.ts` and update the table above.
+5. Regenerate the API reference and commit it:
+   `npm run docs:api` (updates `apps/docs/public/openapi.json` + the Postman
+   collection). CI runs `npm run docs:api:check` and fails if you skip this. The
+   route, its auth and its request/query shapes are picked up automatically;
+   add a response shape for the new route in
+   `scripts/openapi/overrides.mjs` for the richest docs.
