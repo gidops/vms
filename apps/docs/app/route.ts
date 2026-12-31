@@ -4,6 +4,10 @@ import { ApiReference } from "@scalar/nextjs-api-reference";
 // generated spec served statically from public/openapi.json. The configuration
 // mirrors Zega's reference (theme "default" follows the OS light/dark setting;
 // "modern" layout) so the two read as one family.
+// The page is the same for every request; this also lets DOCS_OUTPUT=export
+// prerender it into the static site deploy-docs.sh ships.
+export const dynamic = "force-static";
+
 const config = {
   url: "/openapi.json",
   pageTitle: "VMS API reference",
